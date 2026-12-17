@@ -1,1 +1,43 @@
 @import "tailwindcss";
+
+@theme-inline {
+  --color-canvas: var(--canvas);
+  --color-header: var(--header);
+  --color-card: var(--card);
+
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-label: var(--text-label);
+
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-placeholder: var(--placeholder);
+}
+
+:root {
+  --canvas: #fdf8f9;
+  --header: #faf2f4;
+  --card: #f6e8ec;
+
+  --text-primary: #2b1f23;
+  --text-secondary: #846b73;
+  --text-label: #2b1f23;
+
+  --border: #eedbe0;
+  --accent: #d97b93;
+  --placeholder: #f6e8ec;
+}
+
+.dark {
+  --canvas: #140f11;
+  --header: #1c1518;
+  --card: #24191d;
+
+  --text-primary: #f6e8ec;
+  --text-secondary: #a88e96;
+  --text-label: #f7eef1;
+
+  --border: #2d2125;
+  --accent: #e598ab;
+  --placeholder: #2b2b2b;
+}
