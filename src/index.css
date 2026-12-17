@@ -1,6 +1,11 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/libre-baskerville";
 
-@theme-inline {
+@theme inline {
+  --font-heading: --var(--font-serif);
+  --font-sans: "Inter Variable", sans-serif;
+  --font-serif: "Libre Baskerville Variable", serif;
   --color-canvas: var(--canvas);
   --color-header: var(--header);
   --color-card: var(--card);
