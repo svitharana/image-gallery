@@ -23,7 +23,7 @@ export async function GET(): Promise<Response> {
       },
     });
     const listed = await s3.send(
-      new ListObjectsV2Command({ Bucket: bucket, MaxKeys: 79 }),
+      new ListObjectsV2Command({ Bucket: bucket, MaxKeys: 137 }),
     );
 
     const imageObjects = (listed.Contents ?? []).filter((obj) => obj.Key);
