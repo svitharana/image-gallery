@@ -1,4 +1,7 @@
+import { useImagesStore } from "../stores/stores";
+
 export default function HeroSection() {
+  const { totalImageCount } = useImagesStore();
   return (
     <div className="flex justify-between justify-basline items-end py-4">
       <div>
@@ -9,8 +12,7 @@ export default function HeroSection() {
         <p className="text-secondary">A quiet place for moments</p>
       </div>
       <div className="flex flex-col items-end">
-        <h1 className="font-bold">18 photos</h1>
-        <h1 className="text-secondary">Across 2 years</h1>
+        <h1 className="font-bold">{totalImageCount} photos</h1>
       </div>
     </div>
   );

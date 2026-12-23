@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import SectionTemplate from "../components/templates/section-template";
 import type { GalleryImage } from "../types/types";
+import { useImagesStore } from "../stores/stores";
 
 type Grouped = Record<string, GalleryImage[]>;
 
@@ -28,6 +29,7 @@ function parseYearMonth(yearMonth: string) {
 
 export default function ImageSection() {
   const [images, setImages] = useState<Grouped>();
+  const { setTotalImageCount } = useImagesStore();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -50,6 +52,7 @@ export default function ImageSection() {
       const grouped = groupImages(sorted);
 
       setImages(grouped);
+      setTotalImageCount(data.images.length);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load images");
     } finally {
