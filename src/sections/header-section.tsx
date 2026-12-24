@@ -18,7 +18,7 @@ export default function Header() {
       </div>
       <div className="flex gap-2 items-center">
         <Button
-          className="border py-2 px-4 border-secondary/20 bg-card rounded-full"
+          className="border py-2 px-2clea border-secondary/20 bg-card rounded-full hover:bg-card hover:text-secondary hover:scale-105 duration-300 transition-all"
           variant={"ghost"}
           onClick={() => getImages(true)}
         >
@@ -26,7 +26,7 @@ export default function Header() {
           <span className="hidden text-xs md:block">Upload</span>
         </Button>
         <Button
-          className="border py-2 px-2 border-secondary/20 bg-white rounded-full dark:bg-black"
+          className="border py-2 px-2 border-secondary/20 bg-white rounded-full dark:bg-black hover:bg-card duration-300 transition-all hover:scale-105"
           variant={"ghost"}
           onClick={() => getImages(true)}
         >
