@@ -3,7 +3,6 @@ import { useImagesStore, useThemeStore } from "../stores/stores";
 import { Button } from "@/components/ui/button";
 
 export default function Header() {
-  const { theme, toggleTheme } = useThemeStore();
   const { getImages } = useImagesStore();
   return (
     <nav className="sticky top-0 z-10 drop-shadow-lg flex justify-between items-center py-4 bg-header/96">
@@ -27,25 +26,12 @@ export default function Header() {
           <span className="hidden text-xs md:block">Upload</span>
         </Button>
         <Button
-          className="border py-2 px-4 border-secondary/20 bg-white rounded-full dark:bg-black"
+          className="border py-2 px-2 border-secondary/20 bg-white rounded-full dark:bg-black"
           variant={"ghost"}
           onClick={() => getImages(true)}
         >
           <RefreshCcw size={24} />
           <span className="hidden text-xs md:block">Refresh</span>
-        </Button>
-        <Button
-          variant={"ghost"}
-          className={
-            "border py-2 px-2 border-secondary/20 bg-white rounded-full dark:bg-black"
-          }
-          onClick={toggleTheme}
-        >
-          {theme === "light" ? (
-            <Moon size={32} strokeWidth={2} />
-          ) : (
-            <Sun size={32} strokeWidth={2} />
-          )}
         </Button>
       </div>
     </nav>
