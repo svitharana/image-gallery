@@ -23,6 +23,9 @@ importers:
       '@fontsource-variable/libre-baskerville':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/parisienne':
+        specifier: 5.3.1
+        version: 5.3.1
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.3)
@@ -550,6 +553,9 @@ packages:
 
   '@fontsource-variable/libre-baskerville@5.3.1':
     resolution: {integrity: sha512-6f9CbYzTVG5/q1baGz9rwVjS1pNlON2QhJ3vkMNIuGbwyN07wjROT653ZEOIIhexjl2XdCmLL7FlOQBK/ArHBg==}
+
+  '@fontsource/parisienne@5.3.1':
+    resolution: {integrity: sha512-lm7z2NgPRtfe0N9MqkNQ76kGYuDq00EX3nwshHtevJ0e0IQGh1sxWDzx95RVMPrfp9Wn6Mob1xf71DQidcSj0w==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2934,6 +2940,8 @@ snapshots:
   '@fontsource-variable/inter@5.3.2': {}
 
   '@fontsource-variable/libre-baskerville@5.3.1': {}
+
+  '@fontsource/parisienne@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

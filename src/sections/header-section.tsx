@@ -12,7 +12,7 @@ export default function Header() {
           size={48}
           strokeWidth={1.75}
         />
-        <h1 className="text-6xl font-cursive text-black ml-4 dark:text-white">
+        <h1 className="text-6xl font-heading text-black ml-4 dark:text-white ">
           Memories
         </h1>
       </div>

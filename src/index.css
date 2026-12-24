@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/libre-baskerville";
+@import "@fontsource/parisienne";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -8,8 +9,9 @@
 
 @theme inline {
   --font-heading: var(--font-sans);
-  --font-sans: 'Inter Variable', sans-serif;
+  --font-sans: "Inter Variable", sans-serif;
   --font-serif: "Libre Baskerville Variable", serif;
+  --font-heading: "Parisienne", cursive;
   --color-canvas: var(--canvas);
   --color-header: var(--header);
   --color-card: var(--card);
@@ -59,14 +61,15 @@
 :root {
   --canvas: #fdf8f9;
   --header: #faf2f4;
-  --card: oklch(1 0 0);
+  --card: #f6e8ec;
 
   --text-primary: #2b1f23;
   --text-secondary: #846b73;
   --text-label: #2b1f23;
 
-  --border: oklch(0.922 0 0);
-  --accent: oklch(0.97 0 0);
+  --border: #eedbe0;
+  --accent: #d97b93;
+
   --placeholder: #f6e8ec;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -102,15 +105,16 @@
 .dark {
   --canvas: #140f11;
   --header: #1c1518;
-  --card: oklch(0.205 0 0);
+  --card: #24191d;
 
   --text-primary: #f6e8ec;
   --text-secondary: #a88e96;
   --text-label: #f7eef1;
 
-  --border: oklch(1 0 0 / 10%);
-  --accent: oklch(0.269 0 0);
+  --border: #2d2125;
+  --accent: #e598ab;
   --placeholder: #2b2b2b;
+
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card-foreground: oklch(0.985 0 0);
@@ -140,7 +144,6 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 }
-
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -3,7 +3,7 @@ import { useImagesStore } from "../stores/stores";
 export default function HeroSection() {
   const { totalImageCount } = useImagesStore();
   return (
-    <div className="flex flex-row gap-2 py-4 items-center justify-between">
+    <div className="flex flex-row gap-2 py-4 items-center justify-between bg-canvas">
       <div>
         <h1 className="text-secondary text-xs font-bold tracking-widest">
           <span className="text-accent text-xl">•</span> PHOTO ARCHIVE

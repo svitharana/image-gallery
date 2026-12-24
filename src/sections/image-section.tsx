@@ -25,7 +25,7 @@ export default function ImageSection() {
   }, [images]);
 
   return (
-    <div>
+    <div className="bg-canvas">
       {Object.entries(groupedImages ?? {}).map(([yearMonth, imgs], i) => (
         <SectionTemplate key={i} yearMonth={yearMonth} images={imgs} />
       ))}
