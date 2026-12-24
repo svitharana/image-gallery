@@ -1,5 +1,6 @@
-import { Image, Moon } from "lucide-react";
+import { Ghost, Image, Moon } from "lucide-react";
 import { useThemeStore } from "../stores/stores";
+import { Button } from "@/components/ui/button";
 
 export default function Header() {
   const { theme, toggleTheme } = useThemeStore();
@@ -7,18 +8,23 @@ export default function Header() {
     <nav className="sticky top-0 z-10 drop-shadow-lg flex justify-between items-center py-4 bg-header/96">
       <div className="flex items-center">
         <Image
-          className="bg-card text-secondary p-2 rounded-lg drop-shadow-md"
+          className="bg-card text-secondary p-2 rounded-lg drop-shadow-"
           size={48}
           strokeWidth={1.75}
         />
-        <h1 className="text-6xl font-cursive ml-4">Memories</h1>
+        <h1 className="text-6xl font-cursive text-black ml-4 dark:text-white">
+          Memories
+        </h1>
       </div>
-      <Moon
-        className="border border-secondary bg-white rounded-full p-1"
-        size={32}
-        strokeWidth={1.5}
+      <Button
+        variant={"ghost"}
+        className={
+          "border border-secondary bg-white rounded-full dark:bg-black"
+        }
         onClick={toggleTheme}
-      />
+      >
+        <Moon size={32} strokeWidth={2} />
+      </Button>
     </nav>
   );
 }

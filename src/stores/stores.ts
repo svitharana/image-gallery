@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { CACHE_KEY, CACHE_TTL_MS, type GalleryImage } from "../types/types";
+
 interface ImagesStore {
   images: GalleryImage[];
   setImages: (imgs: GalleryImage[]) => void;
@@ -40,4 +41,19 @@ export const useImagesStore = create<ImagesStore>()((set, get) => ({
   },
   totalImageCount: 0,
   setTotalImageCount: (count: number) => set({ totalImageCount: count }),
+}));
+
+interface ThemeState {
+  theme: "light" | "dark";
+  toggleTheme: () => void;
+}
+
+export const useThemeStore = create<ThemeState>()((set, get) => ({
+  theme: "light",
+  toggleTheme: () => {
+    const newTheme = get().theme === "light" ? "dark" : "light";
+    set({ theme: newTheme });
+    document.documentElement.classList.toggle("dark", newTheme === "dark");
+    console.log(`Theme changed to: ${newTheme}`);
+  },
 }));
