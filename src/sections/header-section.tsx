@@ -13,7 +13,7 @@ export default function Header() {
           size={48}
           strokeWidth={1.75}
         />
-        <h1 className="text-6xl font-heading text-black ml-4 dark:text-white ">
+        <h1 className="text-5xl md:text-6xl font-heading text-black ml-4 dark:text-white ">
           Memories
         </h1>
       </div>
@@ -24,7 +24,7 @@ export default function Header() {
           onClick={() => getImages(true)}
         >
           <RefreshCcw size={32} />
-          <span className="">Refresh</span>
+          <span className="hidden md:block">Refresh</span>
         </Button>
         <Button
           variant={"ghost"}
