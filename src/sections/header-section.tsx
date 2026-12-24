@@ -1,4 +1,4 @@
-import { Image, Moon, RefreshCcw, Sun } from "lucide-react";
+import { Image, Moon, RefreshCcw, Sun, Upload } from "lucide-react";
 import { useImagesStore, useThemeStore } from "../stores/stores";
 import { Button } from "@/components/ui/button";
 
@@ -19,12 +19,20 @@ export default function Header() {
       </div>
       <div className="flex gap-2 items-center">
         <Button
-          className="border py-2 px-2 border-secondary/20 bg-white rounded-full dark:bg-black"
+          className="border py-2 px-4 border-secondary/20 bg-card rounded-full"
           variant={"ghost"}
           onClick={() => getImages(true)}
         >
-          <RefreshCcw size={32} />
-          <span className="hidden md:block">Refresh</span>
+          <Upload size={24} className="dark:text-accent" />
+          <span className="hidden text-xs md:block">Upload</span>
+        </Button>
+        <Button
+          className="border py-2 px-4 border-secondary/20 bg-white rounded-full dark:bg-black"
+          variant={"ghost"}
+          onClick={() => getImages(true)}
+        >
+          <RefreshCcw size={24} />
+          <span className="hidden text-xs md:block">Refresh</span>
         </Button>
         <Button
           variant={"ghost"}
