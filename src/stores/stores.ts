@@ -41,3 +41,17 @@ export const useImagesStore = create<ImagesStore>()((set, get) => ({
   totalImageCount: 0,
   setTotalImageCount: (count: number) => set({ totalImageCount: count }),
 }));
+
+interface ThemeStore {
+  theme: "light" | "dark";
+  toggleTheme: () => void;
+}
+
+export const useThemeStore = create<ThemeStore>()((set, get) => ({
+  theme: "light",
+  toggleTheme: () => {
+    const newTheme = get().theme === "light" ? "dark" : "light";
+    set({ theme: newTheme });
+    document.documentElement.classList.toggle("dark", newTheme === "dark");
+  },
+}));
