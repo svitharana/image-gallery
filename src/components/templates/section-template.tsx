@@ -23,16 +23,16 @@ const MONTHS = [
 export default function SectionTemplate({ yearMonth, images }: Props) {
   const [year, month] = yearMonth.split("-");
   return (
-    <div className="border-t-2 border-border py-8">
-      <div className="flex items-center">
-        <h1 className="font-serif text-3xl">
+    <div className="border-t-2 border-border py-4 md:py-8">
+      <div className="flex justify-between items-center ">
+        <h1 className="font-serif text-2xl lg:text-3xl">
           {MONTHS[Number(month)]} {year}
         </h1>
-        <p className="bg-card text-secondary rounded-full px-2.5 py-1 text-sm ml-8">
+        <p className="bg-card text-secondary rounded-full px-2.5 py-1 text-xs md:text-sm ml-8">
           {images.length} photos
         </p>
       </div>
-      <div className="columns-4 gap-2  mt-8">
+      <div className="columns-2 md:columns-3 lg:columns-4 gap-2 mt-4 md:mt-8">
         {images.map((img, i) => (
           <figure key={i} className="mb-2 overflow-hidden rounded-xl">
             <img
