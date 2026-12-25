@@ -1,5 +1,5 @@
-import { Image, Moon, RefreshCcw, Sun, Upload } from "lucide-react";
-import { useImagesStore, useThemeStore } from "../stores/stores";
+import { Image, RefreshCcw, Upload } from "lucide-react";
+import { useImagesStore } from "../stores/stores";
 import { Button } from "@/components/ui/button";
 
 export default function Header() {
