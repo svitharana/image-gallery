@@ -6,6 +6,8 @@ import {
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import dotenv from "dotenv";
 
+const PREFIX = "compressed/";
+
 export async function GET(): Promise<Response> {
   try {
     dotenv.config({ path: ".env.local" });
@@ -23,7 +25,11 @@ export async function GET(): Promise<Response> {
       },
     });
     const listed = await s3.send(
-      new ListObjectsV2Command({ Bucket: bucket, MaxKeys: 137 }),
+      new ListObjectsV2Command({
+        Bucket: bucket,
+        MaxKeys: 137,
+        Prefix: PREFIX,
+      }),
     );
 
     const imageObjects = (listed.Contents ?? []).filter((obj) => obj.Key);
