@@ -1,3 +1,4 @@
+import FileUploader from "./components/floating-file-uploader";
 import FloatingThemeButton from "./components/floating-theme-button";
 import Header from "./sections/header-section";
 import HeroSection from "./sections/hero-section";
@@ -12,6 +13,7 @@ export default function App() {
         <ImageSection />
       </div>
       <FloatingThemeButton />
+      <FileUploader />
     </>
   );
 }

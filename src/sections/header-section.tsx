@@ -1,9 +1,11 @@
 import { Image, RefreshCcw, Upload } from "lucide-react";
-import { useImagesStore } from "../stores/stores";
+import { useDialogStore, useImagesStore } from "../stores/stores";
 import { Button } from "@/components/ui/button";
 
 export default function Header() {
   const { getImages } = useImagesStore();
+  const { setIsOpen } = useDialogStore();
+
   return (
     <nav className="sticky top-0 z-10 drop-shadow-lg flex justify-between items-center py-4 bg-header/96">
       <div className="flex items-center">
@@ -20,7 +22,7 @@ export default function Header() {
         <Button
           className="border py-2 px-2clea border-secondary/20 bg-card rounded-full hover:bg-card hover:text-secondary hover:scale-105 duration-300 transition-all"
           variant={"ghost"}
-          onClick={() => getImages(true)}
+          onClick={() => setIsOpen(true)}
         >
           <Upload size={24} className="dark:text-accent" />
           <span className="hidden text-xs md:block">Upload</span>

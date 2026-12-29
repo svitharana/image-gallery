@@ -55,3 +55,13 @@ export const useThemeStore = create<ThemeStore>()((set, get) => ({
     document.documentElement.classList.toggle("dark", newTheme === "dark");
   },
 }));
+
+interface DialogStore {
+  isOpen: boolean;
+  setIsOpen: (open: boolean) => void;
+}
+
+export const useDialogStore = create<DialogStore>()((set) => ({
+  isOpen: false,
+  setIsOpen: (open: boolean) => set({ isOpen: open }),
+}));
