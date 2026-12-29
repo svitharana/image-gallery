@@ -3,6 +3,7 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "./ui/dialog";
@@ -71,17 +72,20 @@ export default function FileUploader() {
           <DialogDescription>
             Select images to upload and share your memories with the world.
           </DialogDescription>
-          <input
-            ref={inputRef}
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/gif"
-            multiple
-            disabled={uploading}
-            onChange={(e) => void handleFiles(e.target.files)}
-            className="text-sm"
-          />
-          {status && <span className="text-xs opacity-80">{status}</span>}
         </DialogHeader>
+        <input
+          ref={inputRef}
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          multiple
+          disabled={uploading}
+          onChange={(e) => void handleFiles(e.target.files)}
+          className="text-sm"
+        />
+
+        <DialogFooter>
+          {status && <span className="text-xs opacity-80">{status}</span>}
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

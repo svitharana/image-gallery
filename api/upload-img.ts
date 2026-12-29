@@ -41,7 +41,7 @@ export async function POST(req: Request) {
 
   try {
     const s3 = createS3Client();
-    const key = fileName;
+    const key = `uploads/${fileName}`;
 
     const uploadUrl = await getSignedUrl(
       s3,

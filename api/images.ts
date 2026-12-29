@@ -27,7 +27,7 @@ export async function GET(): Promise<Response> {
     const listed = await s3.send(
       new ListObjectsV2Command({
         Bucket: bucket,
-        MaxKeys: 138,
+        MaxKeys: 150,
         Prefix: PREFIX,
       }),
     );
