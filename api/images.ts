@@ -8,8 +8,6 @@ import dotenv from "dotenv";
 
 const PREFIX = "compressed/";
 
-const PREFIX = "compressed/";
-
 export async function GET(): Promise<Response> {
   try {
     dotenv.config({ path: ".env.local" });
@@ -35,18 +33,18 @@ export async function GET(): Promise<Response> {
     );
 
     const imageObjects = (listed.Contents ?? []).filter(
-      
-      (obj) => obj.Key && obj.Key !== PREFIX,
-     && obj.Key !== PREFIX,
+      (obj) => obj.Key && obj.Key !== PREFIX && obj.Key !== PREFIX,
     );
 
     const images = await Promise.all(
       imageObjects.map(async (obj) => {
         const key = obj.Key?.replace(PREFIX, "");
-        const key = obj.Key?.replace(PREFIX, "");
         const url = await getSignedUrl(
           s3,
-          new GetObjectCommand({ Bucket: bucket, Key: `${PREFIX}${`${PREFIX}${key}`}` }),
+          new GetObjectCommand({
+            Bucket: bucket,
+            Key: `${PREFIX}${`${PREFIX}${key}`}`,
+          }),
           { expiresIn: 3600 },
         );
 
