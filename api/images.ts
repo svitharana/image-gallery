@@ -43,7 +43,7 @@ export async function GET(): Promise<Response> {
           s3,
           new GetObjectCommand({
             Bucket: bucket,
-            Key: `${PREFIX}${`${PREFIX}${key}`}`,
+            Key: `${PREFIX}${key}`,
           }),
           { expiresIn: 3600 },
         );
