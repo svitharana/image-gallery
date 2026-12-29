@@ -27,19 +27,21 @@ export async function GET(): Promise<Response> {
     const listed = await s3.send(
       new ListObjectsV2Command({
         Bucket: bucket,
-        MaxKeys: 137,
+        MaxKeys: 138,
         Prefix: PREFIX,
       }),
     );
 
-    const imageObjects = (listed.Contents ?? []).filter((obj) => obj.Key);
+    const imageObjects = (listed.Contents ?? []).filter(
+      (obj) => obj.Key && obj.Key !== PREFIX,
+    );
 
     const images = await Promise.all(
       imageObjects.map(async (obj) => {
-        const key = obj.Key!;
+        const key = obj.Key?.replace(PREFIX, "");
         const url = await getSignedUrl(
           s3,
-          new GetObjectCommand({ Bucket: bucket, Key: key }),
+          new GetObjectCommand({ Bucket: bucket, Key: `${PREFIX}${key}` }),
           { expiresIn: 3600 },
         );
 
@@ -50,7 +52,6 @@ export async function GET(): Promise<Response> {
         };
       }),
     );
-
     return Response.json({ images });
   } catch (err) {
     const message =
