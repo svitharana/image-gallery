@@ -21,3 +21,9 @@ export const parseYearMonth = (yearMonth: string) => {
 
   return year * 100 + month;
 };
+
+
+
+export const convertBytesToMB = (bytes: number) => {
+  return (bytes / (1024 * 1024)).toFixed(2);
+};
