@@ -12,7 +12,7 @@ import { useRef, useState } from "react";
 import { Input } from "./ui/input";
 import { Field, FieldGroup } from "./ui/field";
 import { Button } from "./ui/button";
-import { CircleCheck, FileImage, Loader2, Trash, X } from "lucide-react";
+import { CircleCheck, FileImage, Loader2, X } from "lucide-react";
 import type { ImageFile } from "@/types/types";
 import { convertBytesToMB } from "@/types/helper";
 
@@ -21,7 +21,6 @@ export default function FileUploader() {
   const { isOpen, setIsOpen } = useDialogStore();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [uploading, setUploading] = useState(false);
-  const [status, setStatus] = useState<string | null>(null);
   const [files, setFiles] = useState<ImageFile[]>([]);
 
   const uploadFiles = async () => {
@@ -29,7 +28,6 @@ export default function FileUploader() {
       return;
     }
     setUploading(true);
-    setStatus("Uploading...");
     try {
       for (const file of files) {
         console.log(`Uploading file: ${file}`);
@@ -67,9 +65,8 @@ export default function FileUploader() {
         setFiles((currentFiles) => currentFiles.map((f) => f.filename === file.filename ? { ...f, status: "File Uploaded" } : f));
       }
 
-      setStatus("Uploaded. Processing in Lambda...");
     } catch (err) {
-      setStatus(err instanceof Error ? err.message : "Upload failed");
+      console.error("Upload failed:", err);
     } finally {
       setUploading(false);
       if (inputRef.current) inputRef.current.value = "";
